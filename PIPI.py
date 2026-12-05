@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from urllib.parse import quote
 from concurrent.futures import ThreadPoolExecutor
 from shutil import which
+from PIL import Image
 
 VERSION = "9.0"
 
