@@ -1,0 +1,9 @@
+{
+  "root_dir": "C:\\Users\\YOURNAME\\Music\\PIPI",
+  "worker_host": "jolly-frog-733a.vovapro013456.workers.dev",
+  "profile_url": "https://soundcloud.com/vova-37171671",
+  "mitm_host": "127.0.0.1",
+  "mitm_port": 8888,
+  "seek_step": 5,
+  "log_level": "INFO"
+}

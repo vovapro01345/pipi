@@ -1,6 +1,6 @@
 """
 PIPI v9.0 — TUI музыкальный плеер
-GitHub: https://github.com/<you>/pipi
+GitHub: https://github.com/vovapro01345/pipi
 Запуск: python PIPI.py [--config path/to/config.json]
 EXE:    pipi.exe [--config path/to/config.json]
 """
