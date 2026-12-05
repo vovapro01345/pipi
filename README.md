@@ -1,149 +1,76 @@
-# 🎵 PIPI — TUI музыкальный плеер
+# PIPI — terminal music player
 
-[![Build](https://github.com/vovapro01345/pipi/actions/workflows/build.yml/badge.svg)](https://github.com/vovapro01345/pipi/actions/workflows/build.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+**PIPI 10.0.0 — modular source release**
 
-PIPI — терминальный музыкальный плеер с 3D-обложками, визуализатором, статистикой прослушиваний, плейлистами и загрузкой из SoundCloud.
+PIPI is a terminal music player built with Python and Textual. Version 10.0.0 introduces a modular codebase, plugin API, safer configuration handling, a library scanner, SQLite improvements, and automated tests.
 
-```
-┌─ Playlists ─┐ ┌─ Tracks ────────────────────┐ ┌─ Now Playing ──┐
-│ ★ Favorites │ │ ★ 1  Song          Artist    │ │    ▄▄▄▄▄▄      │
-│ ▶ Queue     │ │ · 2  Another       Artist    │ │   ████████     │
-│ 🕐 Recent   │ │ · 3  Third         Artist    │ │    ▀▀▀▀▀▀      │
-└─────────────┘ └─────────────────────────────┘ │ ▁▂▅█▇▆▃▁▂▅█▇▆▃  │
-                                                 └────────────────┘
-```
+## Download the complete source
 
-## Возможности
+The full PIPI 10.0.0 source bundle contains the application, Python modules, example plugin, tests, build files, and documentation:
 
-- 🎨 3D-вращение обложек с настройкой скорости
-- 📊 Визуализатор спектра (FFmpeg → FFT)
-- ⭐ Избранное, свои плейлисты, умные подборки
-- 📈 Статистика прослушиваний (топ, недавние)
-- 🔊 Кроссфейд, нормализация, регулировка скорости
-- 🎭 6 встроенных тем + свои из `.themes/*.json`
-- 🌐 Загрузка из SoundCloud через Worker + MITM-прокси
-- 🖼️ Свои обложки для любого трека
-- 🌍 Русский / English
+[Download PIPI 10.0.0 source bundle (TAR.XZ)](https://github.com/vovapro01345/pipi/raw/refs/heads/main/PIPI-10.0.0-source.tar.xz)
 
-## Установка
+SHA-256: `02d60028ff451d0d47713b8bb12e1f11d3dd1680c6197f024e8f725715b93635`
 
-### Готовый EXE (Windows)
+Extract it into a new folder. Do not extract it over your existing music data or configuration.
 
-1. Скачай `pipi.exe` из [Releases](https://github.com/vovapro01345/pipi/releases)
-2. Положи рядом `yt-dlp.exe` (см. ниже) — нужен для загрузки
-3. Запусти
+## Install and run
 
-### Из исходников
+Requires Python 3.10+.
 
-```bash
-git clone https://github.com/vovapro01345/pipi.git
-cd pipi
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python PIPI.py
 ```
 
-### FFmpeg
-
-Нужен для визуализатора и конвертации скорости:
-
-- **Windows**: `winget install ffmpeg` или положи `ffmpeg.exe` рядом с `pipi.exe`
-- **Linux**: `sudo apt install ffmpeg`
-- **macOS**: `brew install ffmpeg`
-
-Если `imageio-ffmpeg` установлен — PIPI найдёт его автоматически.
-
-### yt-dlp (для скачивания)
-
-- **Windows**: скачай [yt-dlp.exe](https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe) и положи рядом с `pipi.exe`
-- **Linux/macOS**: `pip install -U yt-dlp` (PIPI будет вызывать его как модуль)
-
-## Конфигурация
-
-При первом запуске создаётся `config.json` рядом с приложением:
-
-```json
-{
-  "root_dir": "C:\\Users\\YOU\\Music\\PIPI",
-  "worker_host": "jolly-frog-733a.vovapro013456.workers.dev",
-  "profile_url": "https://soundcloud.com/vova-37171671",
-  "mitm_host": "127.0.0.1",
-  "mitm_port": 8888,
-  "seek_step": 5,
-  "log_level": "INFO"
-}
-```
-
-Указать альтернативный конфиг:
+Linux / macOS:
 
 ```bash
-python PIPI.py --config path/to/config.json
-pipi.exe --config path\to\config.json
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python PIPI.py
 ```
 
-## Горячие клавиши
+FFmpeg is recommended for audio conversion and visualization. `yt-dlp` is used for supported downloads.
 
-| Клавиша | Действие |
-|---|---|
-| `Space` | Пауза / продолжить |
-| `N` / `P` | Следующий / предыдущий |
-| `,` / `.` | −5 с / +5 с |
-| `+` / `-` | Громкость |
-| `V` | Вкл/выкл 3D-вращение |
-| `F` | В избранное |
-| `Q` | В очередь |
-| `C` | Своя обложка |
-| `Ctrl+N` | Новый плейлист |
-| `Ctrl+F` | Глобальный поиск |
-| `S` | Настройки |
-| `F11` | Полный экран |
-| `D` | Скачать все плейлисты |
-| `?` | Справка |
-| `Ctrl+C` | Выход |
+## Plugin system
 
-## Сборка EXE
+Place plugins in the `plugins/` directory. A plugin subclasses `BasePlugin` from `pipi.plugin_api` and provides a unique `id`, `name`, and `version`. Plugins must be explicitly enabled in `config.json` under `plugins.enabled`.
+
+Example plugin: `plugins/example_tools.py`.
+
+List available plugins:
 
 ```bash
-# 1. Ставим зависимости
-pip install -r requirements-dev.txt
-
-# 2. Скачиваем yt-dlp.exe (обязательно для скачивания)
-curl -L -o yt-dlp.exe https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe
-
-# 3. Собираем
-pyinstaller PIPI.spec --clean --noconfirm
-
-# 4. Кладём yt-dlp.exe рядом
-copy yt-dlp.exe dist\
+python PIPI.py --list-plugins
 ```
 
-Готовый `dist\pipi.exe` ~60 МБ.
+Enable or disable a plugin:
 
-Или одной командой: `build.bat`
-
-## Как это работает
-
-```
-PIPI ──▶ pygame.mixer ──▶ аудиоустройство
-  │
-  ├─▶ ffmpeg ──▶ PCM ──▶ numpy.fft ──▶ визуализатор
-  │
-  ├─▶ mutagen ──▶ теги / обложки ──▶ PIL ──▶ ANSI-рендер
-  │
-  └─▶ MITM :8888 ──▶ Worker ──▶ SoundCloud
-                       │
-                       └─▶ yt-dlp.exe ──▶ mp3
+```bash
+python PIPI.py --enable-plugin example_tools
+python PIPI.py --disable-plugin example_tools
 ```
 
-Загрузка идёт через локальный MITM-прокси, который перенаправляет запросы на Cloudflare Worker. Это обходит региональные блокировки SoundCloud.
+Plugins execute as normal Python code with the permissions of the current user. Only use plugins you trust.
 
-## Лицензия
+## Diagnostics
 
-MIT — см. [LICENSE](LICENSE)
+```bash
+python PIPI.py --scan-only
+python -m pytest -q
+```
 
-## Благодарности
+## Source layout
 
-- [Textual](https://github.com/Textualize/textual) — TUI-фреймворк
-- [yt-dlp](https://github.com/yt-dlp/yt-dlp) — загрузка
-- [FFmpeg](https://ffmpeg.org/) — обработка звука
+- `pipi/` — application modules (configuration, database, player, downloader, scanner, UI, visualizer, covers, plugin API)
+- `plugins/` — external plugins and example
+- `tests/` — automated tests
+- `PIPI.py` — application entry point
+
+## License
+
+MIT — see [LICENSE](LICENSE).
