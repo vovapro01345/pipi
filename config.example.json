@@ -1,9 +1,18 @@
 {
-  "root_dir": "C:\\Users\\YOURNAME\\Music\\PIPI",
-  "worker_host": "jolly-frog-733a.vovapro013456.workers.dev",
-  "profile_url": "https://soundcloud.com/vova-37171671",
-  "mitm_host": "127.0.0.1",
-  "mitm_port": 8888,
+  "root_dir": "~/Music/PIPI",
+  "profile_url": "https://soundcloud.com/your-profile",
   "seek_step": 5,
-  "log_level": "INFO"
+  "log_level": "INFO",
+  "volume": 0.8,
+  "speed": 1.0,
+  "repeat": "off",
+  "theme": "dracula",
+  "visualizer": true,
+  "spin_enabled": true,
+  "spin_speed": 45,
+  "cover_quality": 80,
+  "normalize": true,
+  "plugins": {
+    "enabled": ["example_tools"]
+  }
 }
